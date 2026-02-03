@@ -1,11 +1,15 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
-        <graphql>
-            <logger>
+        <webapi>
+            <graphql_logger>
                 <enabled>0</enabled>
                 <retention_days>30</retention_days>
-            </logger>
-        </graphql>
+            </graphql_logger>
+            <rest_logger>
+                <enabled>0</enabled>
+                <retention_days>30</retention_days>
+            </rest_logger>
+        </webapi>
     </default>
 </config>
