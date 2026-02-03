@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Backend/etc/menu.xsd">
+    <menu>
+        <add id="Orangecat_ViewLog::graphql_logs"
+             title="Graphql Logs"
+             module="Orangecat_ViewLog"
+             sortOrder="990"
+             parent="Magento_Backend::system_tools"
+             resource="Orangecat_ViewLog::graphql_logs"
+             action="viewlog/graphql/index"/>
+
+        <add id="Orangecat_ViewLog::rest_logs"
+             title="REST Logs"
+             module="Orangecat_ViewLog"
+             sortOrder="1000"
+             parent="Magento_Backend::system_tools"
+             resource="Orangecat_ViewLog::rest_logs"
+             action="viewlog/rest/index"/>
+    </menu>
+</config>

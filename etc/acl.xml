@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::system" title="System">
+                    <resource id="Magento_Backend::system_tools" title="Tools">
+                        <resource id="Orangecat_ViewLog::viewlog" title="API Logs" sortOrder="100">
+                            <resource id="Orangecat_ViewLog::graphql_logs" title="GraphQL Logs" sortOrder="10" />
+                            <resource id="Orangecat_ViewLog::rest_logs" title="REST Logs" sortOrder="20" />
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

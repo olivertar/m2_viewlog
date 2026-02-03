@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/db_schema.xsd">
+    <table name="orangecat_graphql_log" resource="default" engine="innodb" comment="Orangecat GraphQL Logs">
+        <column xsi:type="int" name="log_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="method" length="10" nullable="false" comment="HTTP Method"/>
+        <column xsi:type="smallint" name="status_code" nullable="true" comment="HTTP Status Code"/>
+        <column xsi:type="text" name="query" nullable="false" comment="GraphQL Query"/>
+        <column xsi:type="text" name="variables" nullable="true" comment="GraphQL Variables"/>
+        <column xsi:type="text" name="response" nullable="true" comment="GraphQL Response"/>
+        <column xsi:type="timestamp" name="updated" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+    </table>
+
+    <table name="orangecat_rest_log" resource="default" engine="innodb" comment="Orangecat REST API Logs">
+        <column xsi:type="int" name="log_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="method" length="10" nullable="false" comment="HTTP Method"/>
+        <column xsi:type="smallint" name="status_code" nullable="true" comment="HTTP Status Code"/>
+        <column xsi:type="varchar" name="endpoint" length="255" nullable="false" comment="REST Endpoint"/>
+        <column xsi:type="text" name="request_data" nullable="true" comment="REST Request Data (Parameters/Body)"/>
+        <column xsi:type="text" name="response_data" nullable="true" comment="REST Response Body"/>
+        <column xsi:type="timestamp" name="updated" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+    </table>
+</schema>

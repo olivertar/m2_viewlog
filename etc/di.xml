@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Repositories and Interfaces (GraphQL) -->
+    <preference for="Orangecat\ViewLog\Api\GraphqlLogRepositoryInterface" type="Orangecat\ViewLog\Model\GraphqlLogRepository"/>
+    <preference for="Orangecat\ViewLog\Api\Data\GraphqlLogInterface" type="Orangecat\ViewLog\Model\GraphqlLog"/>
+
+    <!-- Repositories and Interfaces (REST) -->
+    <preference for="Orangecat\ViewLog\Api\RestLogRepositoryInterface" type="Orangecat\ViewLog\Model\RestLogRepository"/>
+    <preference for="Orangecat\ViewLog\Api\Data\RestLogInterface" type="Orangecat\ViewLog\Model\RestLog"/>
+
+    <!-- GraphQL Log Capturing -->
+    <type name="Magento\GraphQl\Model\Query\Logger\LoggerPool">
+        <arguments>
+            <argument name="loggers" xsi:type="array">
+                <item name="orangecatGraphqlLogger" xsi:type="object">Orangecat\ViewLog\Logger\GraphqlLogger</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\GraphQl\Helper\Query\Logger\LogData">
+        <plugin name="Orangecat_ViewLog_GraphQL::additionalLogData" type="Orangecat\ViewLog\Plugin\GraphqlLogPlugin"/>
+    </type>
+
+    <!-- REST Log Capturing -->
+    <type name="Magento\Webapi\Controller\Rest">
+        <plugin name="Orangecat_ViewLog_REST::captureLog" type="Orangecat\ViewLog\Plugin\RestLogPlugin"/>
+    </type>
+
+    <!-- UI Grid Data Sources -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="orangecat_viewlog_graphql_listing_data_source" xsi:type="string">Orangecat\ViewLog\Model\ResourceModel\GraphqlLog\Grid\Collection</item>
+                <item name="orangecat_viewlog_rest_listing_data_source" xsi:type="string">Orangecat\ViewLog\Model\ResourceModel\RestLog\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- GraphQL Grid Collection -->
+    <virtualType name="Orangecat\ViewLog\Model\ResourceModel\GraphqlLog\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">orangecat_graphql_log</argument>
+            <argument name="resourceModel" xsi:type="string">Orangecat\ViewLog\Model\ResourceModel\GraphqlLog</argument>
+            <argument name="idFieldName" xsi:type="string">log_id</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- REST Grid Collection -->
+    <virtualType name="Orangecat\ViewLog\Model\ResourceModel\RestLog\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">orangecat_rest_log</argument>
+            <argument name="resourceModel" xsi:type="string">Orangecat\ViewLog\Model\ResourceModel\RestLog</argument>
+            <argument name="idFieldName" xsi:type="string">log_id</argument>
+        </arguments>
+    </virtualType>
+</config>

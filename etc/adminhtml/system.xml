@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="webapi">
+            <group id="graphql_logger" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Graphql Logger Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <label>Enable Graphql Logger</label>
+                    <config_path>graphql/logger/enabled</config_path>
+                </field>
+                <field id="retention_days" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Retention Days (Graphql)</label>
+                    <comment>Logs older than this number of days will be automatically deleted. Default: 30.</comment>
+                    <config_path>graphql/logger/retention_days</config_path>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+            
+            <group id="rest_logger" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>REST Logger Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <label>Enable REST Logger</label>
+                    <config_path>rest/logger/enabled</config_path>
+                </field>
+                <field id="retention_days" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Retention Days (REST)</label>
+                    <comment>Logs older than this number of days will be automatically deleted. Default: 30.</comment>
+                    <config_path>rest/logger/retention_days</config_path>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

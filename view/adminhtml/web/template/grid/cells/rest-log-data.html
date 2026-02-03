@@ -1,0 +1,4 @@
+<div class="data-grid-cell-content rest-log-link"
+    data-bind="css: { 'is-view-link': $col.getLabel($row()) === 'View' }, attr: { 'title': $col.getLabel($row()) }, click: function() { $col.showQuery($row()) }">
+    <span data-bind="text: $col.getLabel($row())" />
+</div>
